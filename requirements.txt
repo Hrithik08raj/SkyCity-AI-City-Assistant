@@ -1,0 +1,14 @@
+python-dotenv
+requests
+langchain-google-genai
+langchain
+langchain-core
+langchain-text-splitters
+langchain-chroma
+chromadb
+pypdf
+tavily-python
+rich
+fastapi
+uvicorn[standard]
+python-multipart

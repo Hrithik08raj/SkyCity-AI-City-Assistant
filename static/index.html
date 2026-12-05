@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyCity: weather and news for Indian cities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>SkyCity</h1>
+        <p>Weather, news, and RAG city guide for India</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <input id="doc-file" type="file" accept=".pdf,.txt,.md" hidden>
+      <button id="upload-btn" class="ghost" type="button" title="Upload a .pdf, .txt, or .md file to data/">Add document</button>
+      <button id="toggle-chunks" class="ghost toggle" type="button" aria-pressed="false" title="Show retrieved RAG chunks">Show chunks</button>
+      <button id="clear" class="ghost" type="button">New chat</button>
+    </div>
+  </header>
+
+  <form id="finder" class="finder">
+    <input id="place" type="text" placeholder="Type a city or state, e.g. Vadodara" aria-label="City or state" autocomplete="off" required>
+    <div class="seg" role="group" aria-label="What do you want to know?">
+      <button type="button" data-mode="weather" aria-pressed="false">Weather</button>
+      <button type="button" data-mode="news" aria-pressed="false">News</button>
+      <button type="button" data-mode="guide" aria-pressed="false">Guide</button>
+      <button type="button" data-mode="both" aria-pressed="true">All</button>
+    </div>
+    <button class="go" type="submit">Look up</button>
+  </form>
+
+  <section id="chat" class="chat" aria-live="polite">
+    <div id="welcome" class="welcome">
+      <h2 id="greet">Hello</h2>
+      <p>Ask about today’s weather, latest news, or city history, food, and places to visit from your knowledge base.</p>
+      <div class="chips">
+        <button class="chip" data-q="What food and places to visit is Vadodara famous for?">Vadodara food &amp; places</button>
+        <button class="chip" data-q="What is the weather in Vadodara right now?">Weather in Vadodara</button>
+        <button class="chip" data-q="What is the latest news in Gujarat?">News in Gujarat</button>
+        <button class="chip" data-q="Give me the weather, latest news, and top places to visit in Mumbai.">Mumbai: full brief</button>
+      </div>
+    </div>
+  </section>
+
+  <form id="composer" class="composer">
+    <textarea id="input" rows="1" placeholder="Ask a follow-up or anything about a city…" aria-label="Your message"></textarea>
+    <button id="send" type="submit" aria-label="Send message">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
